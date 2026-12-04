@@ -14,8 +14,8 @@ single 1024x1024 PNG, that names its day in a full-width band —
 - **Asia — Politics:** India passes the women's reservation bills
 - **Europe — Migration:** EU agrees the 2027 solidarity pool
 - **Türkiye — Disaster:** magnitude 5.5 quake strikes Çorum
-- **World — Climate:** strongest El Niño on record, WMO warns
-- **Americas — Technology:** Nvidia CEO grilled by US senators
+- **Middle East — Diplomacy:** UAE quits the Sudan peace Quad
+- **Europe — Security:** Rubio warns the Ukraine war could spread
 - **Sport — Chess:** Gukesh draws game 7 of the world title match
 
 ## How it works
