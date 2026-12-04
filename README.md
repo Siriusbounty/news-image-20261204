@@ -4,6 +4,8 @@
 ![rank](https://make.fun/badge/news-image-20261204/Siriusbounty/news-image-20261204/rank.svg)
 ![reward](https://make.fun/badge/news-image-20261204/Siriusbounty/news-image-20261204/reward.svg)
 
+**Bounty:** [news-image-20261204 on make.fun](https://make.fun/bounty/news-image-20261204)
+
 Entry for the make.fun bounty **news-image-20261204** ("Sum up 4 December's
 world news in one image"). The entry is a newspaper front page, drawn as a
 single 1024x1024 PNG, that names its day in a full-width band —
