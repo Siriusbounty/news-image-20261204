@@ -144,55 +144,40 @@ def glyph_quake(draw: ImageDraw.ImageDraw, box) -> None:
     draw.line((x0 + 52, gy - 8, x0 + 58, y1 - 2), fill=RED, width=3)
 
 
-def glyph_elnino(draw: ImageDraw.ImageDraw, box) -> None:
+def glyph_uae(draw: ImageDraw.ImageDraw, box) -> None:
     x0, y0, x1, y1 = box
-    draw.rectangle(box, fill=(252, 243, 218))
-    # Sun with rays, top left.
-    sx, sy, sr = x0 + 26, y0 + 26, 14
-    for i in range(8):
-        angle = i * math.pi / 4
-        draw.line((sx + (sr + 3) * math.cos(angle), sy + (sr + 3) * math.sin(angle),
-                   sx + (sr + 10) * math.cos(angle), sy + (sr + 10) * math.sin(angle)),
-                  fill=ORANGE, width=3)
-    draw.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(240, 140, 20))
-    # Thermometer, right side.
-    tx = x1 - 30
-    draw.rounded_rectangle((tx - 6, y0 + 10, tx + 6, y1 - 26), radius=6,
-                           outline=INK, width=3, fill=(255, 255, 255))
-    draw.rectangle((tx - 3, y0 + 26, tx + 3, y1 - 24), fill=RED)
-    draw.ellipse((tx - 11, y1 - 30, tx + 11, y1 - 8), fill=RED, outline=INK, width=3)
-    # Sea waves along the bottom.
-    for row, yy in enumerate((y1 - 18, y1 - 9)):
-        pts = []
-        for px in range(x0 + 4, x1 - 40, 4):
-            pts.append((px, yy + 3 * math.sin((px - x0) / 9.0 + row * 1.7)))
-        draw.line(pts, fill=(30, 110, 200), width=3)
+    # UAE flag: red vertical band, green / white / black horizontal stripes.
+    draw.rectangle(box, fill=(255, 255, 255))
+    third = (y1 - y0) // 3
+    draw.rectangle((x0, y0, x1, y0 + third), fill=(0, 122, 61))
+    draw.rectangle((x0, y0 + 2 * third, x1, y1), fill=(0, 0, 0))
+    draw.rectangle((x0, y0, x0 + (x1 - x0) // 4, y1), fill=(200, 16, 46))
+    # Broken link: the Quad's fourth seat walks out — small red exit arrow.
+    cx = (x0 + x1) // 2 + 12
+    cy = (y0 + y1) // 2
+    draw.line((cx - 14, cy, cx + 12, cy), fill=RED, width=4)
+    draw.polygon([(cx + 12, cy - 7), (cx + 12, cy + 7), (cx + 22, cy)], fill=RED)
 
 
-def glyph_nvidia(draw: ImageDraw.ImageDraw, box) -> None:
+def glyph_ukraine(draw: ImageDraw.ImageDraw, box) -> None:
     x0, y0, x1, y1 = box
-    draw.rectangle(box, fill=(238, 240, 244))
-    # Capitol dome and steps, left.
-    draw.pieslice((x0 + 8, y0 + 16, x0 + 52, y0 + 52), 180, 360, fill=NAVY)
-    draw.line((x0 + 30, y0 + 14, x0 + 30, y0 + 24), fill=NAVY, width=3)
-    draw.rectangle((x0 + 6, y0 + 50, x0 + 54, y0 + 56), fill=NAVY)
-    for i in range(4):
-        lx = x0 + 10 + i * 11
-        draw.rectangle((lx, y0 + 56, lx + 5, y0 + 72), fill=NAVY)
-    draw.rectangle((x0 + 4, y0 + 72, x0 + 56, y0 + 78), fill=NAVY)
-    # AI chip, front right.
-    chip = (x0 + 48, y0 + 40, x0 + 84, y0 + 76)
-    for i in range(3):
-        py = y0 + 46 + i * 12
-        draw.line((chip[0] - 6, py, chip[0], py), fill=INK, width=3)
-        draw.line((chip[2], py, chip[2] + 6, py), fill=INK, width=3)
-        px = x0 + 54 + i * 12
-        draw.line((px, chip[1] - 6, px, chip[1]), fill=INK, width=3)
-        draw.line((px, chip[3], px, chip[3] + 5), fill=INK, width=3)
-    draw.rectangle(chip, fill=(24, 24, 28))
-    f = font(SANS_BOLD, 17)
-    draw.text(((chip[0] + chip[2]) / 2, (chip[1] + chip[3]) / 2), "AI",
-              font=f, fill=(255, 255, 255), anchor="mm")
+    # Ukrainian flag: blue over yellow, with a white NATO compass star.
+    mid = (y0 + y1) // 2
+    draw.rectangle((x0, y0, x1, mid), fill=(0, 91, 187))
+    draw.rectangle((x0, mid, x1, y1), fill=(255, 213, 0))
+    cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+    r = (x1 - x0) // 4
+    star4 = [(cx, cy - r), (cx + r * 0.28, cy - r * 0.28), (cx + r, cy),
+             (cx + r * 0.28, cy + r * 0.28), (cx, cy + r),
+             (cx - r * 0.28, cy + r * 0.28), (cx - r, cy),
+             (cx - r * 0.28, cy - r * 0.28)]
+    draw.polygon(star4, fill=(255, 255, 255), outline=INK)
+    # Warning triangle, bottom right.
+    tx, ty = x1 - 16, y1 - 14
+    draw.polygon([(tx, ty - 12), (tx - 10, ty + 6), (tx + 10, ty + 6)],
+                 fill=RED, outline=INK)
+    draw.text((tx, ty - 1), "!", font=font(SANS_BOLD, 11), fill=(255, 255, 255),
+              anchor="mm")
 
 
 def glyph_chess(draw: ImageDraw.ImageDraw, box) -> None:
@@ -219,12 +204,12 @@ GLYPHS = {
     "india": glyph_india,
     "eu": glyph_eu,
     "quake": glyph_quake,
-    "elnino": glyph_elnino,
-    "nvidia": glyph_nvidia,
+    "uae": glyph_uae,
+    "ukraine": glyph_ukraine,
     "chess": glyph_chess,
 }
 
-BAND_COLORS = {"eu": EU_BLUE, "quake": RED, "elnino": ORANGE, "nvidia": NAVY}
+BAND_COLORS = {"eu": EU_BLUE, "quake": RED, "uae": (0, 122, 61), "ukraine": NAVY}
 
 
 # ---------------------------------------------------------------- panels
